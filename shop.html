@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShopNow – Home</title>
+
+<style>
+:root{
+  --bg:#0e0e0e;
+  --card:#1a1a1a;
+  --text:#ffffff;
+  --muted:#bdbdbd;
+  --accent:#00e5ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:1000;
+  background:#000;
+  padding:15px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+header h1{color:var(--accent);letter-spacing:1px}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover{color:var(--accent)}
+#musicBtn{
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  margin-left:20px;
+}
+
+/* Hero Slider */
+.hero{height:70vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.active{opacity:1}
+.slide img,.slide video{
+  width:100%;height:100%;object-fit:cover
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.2));
+}
+.hero-text{
+  position:absolute;bottom:60px;left:60px;z-index:2;
+  animation:fadeUp 2s ease
+}
+.hero-text h2{font-size:42px;margin-bottom:10px}
+.hero-text p{color:var(--muted);max-width:420px}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Products */
+section{padding:60px 40px}
+section h2{text-align:center;margin-bottom:40px;font-size:32px}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px
+}
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:15px;
+  transition:.4s;
+  animation:zoomIn .8s ease
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 20px 40px rgba(0,0,0,.6)
+}
+.card img{
+  width:100%;height:180px;
+  object-fit:cover;border-radius:10px
+}
+.card h3{margin:12px 0 5px}
+.card p{color:var(--muted);font-size:14px}
+.card button{
+  margin-top:10px;width:100%;padding:10px;
+  background:var(--accent);
+  border:none;border-radius:8px;
+  font-weight:bold;cursor:pointer
+}
+
+@keyframes zoomIn{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* Footer */
+footer{
+  background:#000;
+  padding:20px;
+  text-align:center;
+  color:var(--muted)
+}
+
+.shoot-footer{
+  background:#0b0b0b;
+  color:#fff;
+  font-family:Arial, sans-serif;
+}
+.shoot-container{
+  max-width:1200px;
+  margin:auto;
+  padding:50px 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+.shoot-col h3{
+  margin-bottom:15px;
+  color:#00e5ff;
+}
+.shoot-col p{
+  font-size:14px;
+  line-height:1.6;
+  color:#cfcfcf;
+}
+.shoot-col ul{
+  list-style:none;
+  padding:0;
+}
+.shoot-col ul li{
+  margin-bottom:10px;
+}
+.shoot-col ul li a{
+  text-decoration:none;
+  color:#cfcfcf;
+  transition:0.3s;
+}
+.shoot-col ul li a:hover{
+  color:#00e5ff;
+}
+.shoot-social a{
+  display:inline-block;
+  margin-right:10px;
+  color:#cfcfcf;
+  text-decoration:none;
+  font-size:14px;
+}
+.shoot-social a:hover{
+  color:#00e5ff;
+}
+.shoot-copy{
+  text-align:center;
+  padding:15px;
+  background:#000;
+  font-size:13px;
+  color:#aaa;
+}
+</style>
+</style>
+</head>
+<body>
+
+<!-- 🔊 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <h1>AaoJao</h1>
+  <nav>
+    <a href="singup.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="offer.html">Offers</a>
+    <a href="contract.html">Contact</a>
+    <button id="musicBtn">🔊 Music</button>
+  </nav>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+  <div class="slide active"><img src="https://picsum.photos/id/1015/1600/900"></div>
+  <div class="slide"><img src="https://picsum.photos/id/1016/1600/900"></div>
+  <div class="slide"><img src="https://picsum.photos/id/1018/1600/900"></div>
+  <div class="slide"><img src="https://picsum.photos/id/1020/1600/900"></div>
+  <div class="slide"><img src="https://picsum.photos/id/1024/1600/900"></div>
+  <div class="slide"><img src="https://picsum.photos/id/1027/1600/900"></div>
+  <div class="slide"><video src="https://www.w3schools.com/html/mov_bbb.mp4" autoplay muted loop></video></div>
+  <div class="slide"><video src="https://www.w3schools.com/html/movie.mp4" autoplay muted loop></video></div>
+
+  <div class="hero-text">
+    <h2>Welcome to AaoJao</h2>
+    <p>World’s No.1 shopping website. Buy premium products at lowest prices.</p>
+  </div>
+</div>
+
+<section>
+  <h2>Featured Products</h2>
+  <div class="products">
+    <div class="card"><img src="https://picsum.photos/300/200?1"><h3>Product 1</h3><p>Best quality</p><button>Buy Now</button></div>
+    <div class="card"><img src="https://picsum.photos/300/200?2"><h3>Product 2</h3><p>New arrival</p><button>Buy Now</button></div>
+    <div class="card"><img src="https://picsum.photos/300/200?3"><h3>Product 3</h3><p>Trending</p><button>Buy Now</button></div>
+    <div class="card"><img src="https://picsum.photos/300/200?4"><h3>Product 4</h3><p>Hot deal</p><button>Buy Now</button></div>
+  </div>
+</section>
+
+<footer>
+  © 2025 AaoJao • Dark Animated Shopping Website<footer class="shoot-footer">
+  <div class="shoot-container">
+    
+    <div class="shoot-col">
+      <h3>About Us</h3>
+      <p>Professional shooting & photography services for weddings, events, ads and portfolios.</p>
+    </div>
+
+    <div class="shoot-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="shoot-col">
+      <h3>Contact</h3>
+      <p>📍 Faridabad, Haryana</p>
+      <p>📞 +91 8700715924</p>
+      <p>✉️ krchauhanprem@gmail.com</p>
+    </div>
+
+    <div class="shoot-col">
+      <h3>Follow Us</h3>
+      <div class="shoot-social">
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="shoot-copy">
+    © 2025 Shooting Studio. All Rights Reserved.
+  </div>
+</footer>
+
+</footer>
+
+<script>
+/* Slider */
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+setInterval(()=>{
+  slides[index].classList.remove('active');
+  index = (index + 1) % slides.length;
+  slides[index].classList.add('active');
+},4000);
+
+/* Music */
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+let playing = false;
+
+btn.onclick = () => {
+  if(!playing){
+    music.play();
+    btn.textContent="🔇 Mute";
+  }else{
+    music.pause();
+    btn.textContent="🔊 Music";
+  }
+  playing = !playing;
+};
+</script>
+
+</body>
+</html>
